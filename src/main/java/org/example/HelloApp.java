@@ -1,27 +1,13 @@
-package org.example;
-
-
 public class HelloApp {
-
     public static void main(String[] args) {
+        String greeting;
 
         if (args.length == 0) {
-            System.out.println("Hello, World!");
-            return;
+            greeting = "Hello, World!";
+        } else {
+            greeting = "Hello, " + String.join(", ", args) + "!";
         }
 
-        StringBuilder nameBuilder = new StringBuilder();
-
-        for (String name : args) {
-            nameBuilder.append(name).append(", ");
-        }
-
-        String result = "";
-        if (nameBuilder.length() > 0) {
-            result = nameBuilder.substring(0, nameBuilder.length() - 2);
-        }
-
-        System.out.println("Hello, " + result + "!");
+        System.out.println(greeting);
     }
 }
-
